@@ -426,6 +426,7 @@ class Tensor:
         *,
         keepdims: bool = False,
         out: tuple[Tensor, Tensor] | None = None,
+        accumulator_dtype: Literal["float64"] | None = None,
         **dispatch: Unpack[_Dispatch],
     ) -> tuple[float | int, float | int] | tuple[Tensor, Tensor]:
         """Return the sum and the sum of squares of all elements."""
@@ -1587,6 +1588,7 @@ def moments(
     keepdims: bool = False,
     out: tuple[Tensor, Tensor] | None = None,
     dtype: _FloatTypeName | _IntegralTypeName | _MiniFloatType | None = None,
+    accumulator_dtype: Literal["float64"] | None = None,
     **dispatch: Unpack[_Dispatch],
 ) -> tuple[float | int, float | int] | tuple[Tensor, Tensor]:
     """Return the sum and the sum of squares, or per-slice pairs along one or more axes.
@@ -1597,6 +1599,7 @@ def moments(
       keepdims: Keep each reduced axis as a size-1 dimension.
       out: Preallocated pair of Tensors for the sums and the sums of squares.
       dtype: Input dtype to read `a` as, overriding the one it reports.
+      accumulator_dtype: "float64" to accumulate float16 input in float64.
     """
     ...
 
